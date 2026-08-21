@@ -1,0 +1,385 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.full {
+  position: relative;
+  background-image: url("sky.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.full::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: overlay;
+  transition:
+    background 0.8s ease,
+    opacity 0.8s ease;
+}
+
+.full.temp-freezing::after {
+  background: royalblue;
+  opacity: 0.55;
+}
+
+.full.temp-cold::after {
+  background: cornflowerblue;
+  opacity: 0.4;
+}
+
+.full.temp-cool::after {
+  background: cadetblue;
+  opacity: 0.3;
+}
+
+.full.temp-mild::after {
+  background: wheat;
+  opacity: 0.2;
+}
+
+.full.temp-warm::after {
+  background: sandybrown;
+  opacity: 0.4;
+}
+
+.full.temp-hot::after {
+  background: tomato;
+  opacity: 0.55;
+}
+
+.container,
+.brand,
+.tagline {
+  position: relative;
+  z-index: 2;
+}
+
+.brand {
+  position: absolute;
+  top: 28px;
+  left: 32px;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.4px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.tagline {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: center;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+  max-width: 90%;
+}
+
+.container {
+  width: 380px;
+  max-width: 100%;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 24px;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  padding: 44px 32px 36px;
+  text-align: center;
+  animation: fadeIn 0.6s ease;
+  overflow: hidden;
+}
+
+.container::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 179, 102, 0.55),
+    transparent 70%
+  );
+  filter: blur(10px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.icon-badge {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  animation: float 3.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.header {
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 27px;
+  margin-bottom: 6px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  letter-spacing: 0.3px;
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13.5px;
+  font-weight: 500;
+  margin-bottom: 26px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+}
+
+.input-wrap {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.city {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 12px;
+  padding: 13px 16px;
+  width: 100%;
+  font-size: 15px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: #1b2430;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.city::placeholder {
+  color: #7a8797;
+}
+
+.city:focus {
+  border-color: #ffffff;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.35);
+}
+
+.search {
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff9d4d, #ff7a1a);
+  color: #fff;
+  font-weight: 700;
+  padding: 13px 0;
+  width: 100%;
+  cursor: pointer;
+  margin-bottom: 22px;
+  font-size: 15px;
+  letter-spacing: 0.4px;
+  box-shadow: 0 10px 24px rgba(255, 122, 26, 0.45);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    filter 0.12s ease;
+}
+
+.search:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(255, 122, 26, 0.55);
+  filter: brightness(1.05);
+}
+
+.search:active {
+  transform: translateY(0);
+}
+
+.search:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.result {
+  color: #1b2430;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 16px;
+  padding: 18px;
+  font-size: 15px;
+  line-height: 1.5;
+  word-break: break-word;
+  transition: all 0.2s ease;
+}
+
+.result:empty {
+  display: none;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+/* 
+   <div class="result">
+     <div class="temp">24°C</div>
+     <div class="desc">Clear sky</div>
+     <div class="meta">City, Country · Feels like 26°C</div>
+   </div>
+*/
+.result .temp {
+  font-size: 44px;
+  font-weight: 800;
+  color: #1b2430;
+  margin-bottom: 4px;
+}
+
+.result .desc {
+  font-size: 16px;
+  font-weight: 600;
+  color: #33404f;
+  text-transform: capitalize;
+  margin-bottom: 8px;
+}
+
+.result .meta {
+  font-size: 13px;
+  color: #4a5566;
+}
+
+.result.error {
+  background: rgba(255, 82, 82, 0.25);
+  border-color: rgba(255, 82, 82, 0.4);
+  color: #7a1f1f;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .brand {
+    top: 18px;
+    left: 20px;
+    font-size: 15px;
+  }
+
+  .tagline {
+    display: none;
+  }
+
+  .container {
+    width: 100%;
+    padding: 36px 22px 30px;
+    border-radius: 18px;
+  }
+
+  .header {
+    font-size: 22px;
+  }
+
+  .subtitle {
+    font-size: 12.5px;
+    margin-bottom: 22px;
+  }
+
+  .city,
+  .search {
+    padding-top: 11px;
+    padding-bottom: 11px;
+    font-size: 14px;
+  }
+
+  .result .temp {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 340px) {
+  .full {
+    padding: 12px;
+  }
+
+  .container {
+    padding: 28px 18px 24px;
+  }
+
+  .header {
+    font-size: 20px;
+  }
+
+  .icon-badge {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    width: 420px;
+    padding: 52px 40px 42px;
+  }
+
+  .header {
+    font-size: 30px;
+  }
+
+  .subtitle {
+    font-size: 14.5px;
+  }
+}
